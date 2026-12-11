@@ -221,7 +221,8 @@
 /* ---------- Brush divider ---------- */
 .jm-divider { display: block; height: 14px; border: 0; margin: var(--space-7) auto; max-width: 520px;
   background: var(--tex-stroke) center / 100% 100% no-repeat; }
-[data-theme="kontrast"] .jm-divider { height: 2px; background: var(--line); }
+[data-theme="kontrast"] .jm-divider { background-image: var(--tex-stroke-purple); }
+[data-theme="kontrast"] .jm-aff-step span { background-color: color-mix(in srgb, var(--ink) 18%, transparent); background-image: linear-gradient(var(--heading), var(--heading)); height: 3px; }
 .jm-divider-turquoise { background-image: var(--tex-stroke-turquoise); }
 .jm-divider-purple { background-image: var(--tex-stroke-purple); }
 .jm-divider-l { height: 24px; max-width: min(760px, 86%); transform: rotate(-.8deg); }
