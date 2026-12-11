@@ -180,7 +180,7 @@
     var lang = p.lang || "hr";
     return h(React.Fragment, null,
       h("header", { className: cx("jm-header", p.className) },
-        h("a", { className: "jm-logo", href: "/", "aria-label": "Jamary — naslovnica" },
+        h("a", { className: "jm-logo", href: "index.html", "aria-label": "Jamary — naslovnica" },
           themedImg(ASSETS.wordmark, ASSETS.wordmarkLight, "Jamary")),
         h("nav", { className: "jm-nav", "aria-label": "Glavna navigacija" },
           links.map(function (l, i) { return h("a", { key: i, href: l.href, "aria-current": l.current ? "page" : undefined }, l.label); })),
