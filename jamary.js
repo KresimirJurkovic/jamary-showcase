@@ -193,8 +193,17 @@
       return function () { document.removeEventListener("keydown", onKey); };
     }, [open]);
     function close() { setOpen(false); }
+    function onLogo(e) {
+      // Same page: jump straight to the top (no smooth-scroll ride through the page) and drop any #hash.
+      var page = function (path) { return path.replace(/index\.html$/, ""); };
+      var to = new URL(e.currentTarget.href, location.href);
+      if (page(to.pathname) !== page(location.pathname)) { return; }
+      e.preventDefault(); setOpen(false);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (location.hash) { history.replaceState(null, "", location.pathname + location.search); }
+    }
     return h("header", { className: cx("jm-header", open ? "jm-header-open" : null, p.className) },
-        h("a", { className: "jm-logo", href: p.homeHref || "/", "aria-label": "Jamary — naslovnica" },
+        h("a", { className: "jm-logo", href: p.homeHref || "/", "aria-label": "Jamary — naslovnica", onClick: onLogo },
           themedImg(ASSETS.wordmark, ASSETS.wordmarkLight, "Jamary")),
         h("nav", { className: "jm-nav", "aria-label": "Glavna navigacija" },
           links.map(function (l, i) { return h("a", { key: i, href: l.href, "aria-current": l.current ? "page" : undefined }, l.label); })),

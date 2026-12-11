@@ -399,7 +399,7 @@ html:has(.jm-root) { scroll-behavior: smooth; }
 
 /* ---------- SOK line: S, O, K carry the name; the rest whispers in turquoise (her signage) ---------- */
 .jm-sok { margin: 0; font: 400 18px/28px var(--font-label); letter-spacing: .22em; color: var(--turquoise-text); }
-.jm-sok b { font-weight: 400; color: var(--heading); }
+.jm-sok b { font-weight: 400; font-size: 1.38em; line-height: 0; color: var(--heading); -webkit-text-stroke: .022em currentColor; letter-spacing: .14em; }
 .jm-sok-l { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; }
 
 /* ---------- Hero: eyebrow, hairline, heading with one marked word, SOK line, actions ---------- */
