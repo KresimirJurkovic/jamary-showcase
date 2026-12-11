@@ -42,7 +42,9 @@ body{margin:0}
 </div>
 
 <div style="margin: var(--space-8) 0 0;">
-  <x-import component-from-global-scope="Jamary.Marquee" items="{{ affirmations }}"></x-import>
+  <x-import component-from-global-scope="Jamary.BrushDivider" color="turquoise" size="l" draw="{{ yes }}"></x-import>
+  <x-import component-from-global-scope="Jamary.Affirmations" items="{{ affirmations }}" label="Budi tu i sad"></x-import>
+  <x-import component-from-global-scope="Jamary.BrushDivider" color="turquoise" size="l" draw="{{ yes }}" flip="{{ yes }}"></x-import>
 </div>
 
 <section id="sok" class="sc-wrap sc-split" style="padding-top: var(--space-9); padding-bottom: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center;">

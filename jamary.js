@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Jamary","components":[{"name":"Button"},{"name":"Eyebrow"},{"name":"SectionHeading"},{"name":"AnimatedHeadline"},{"name":"BrushFrame"},{"name":"BrushDivider"},{"name":"WashSection"},{"name":"FeatureList"},{"name":"CircularTextBadge"},{"name":"Marquee"},{"name":"CtaBand"},{"name":"PostCard"},{"name":"Accordion"},{"name":"ContactForm"},{"name":"Header"},{"name":"Footer"},{"name":"ThemeHelper"},{"name":"Hero"},{"name":"SokLine"},{"name":"Mark"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Jamary","components":[{"name":"Button"},{"name":"Eyebrow"},{"name":"SectionHeading"},{"name":"AnimatedHeadline"},{"name":"BrushFrame"},{"name":"BrushDivider"},{"name":"WashSection"},{"name":"FeatureList"},{"name":"CircularTextBadge"},{"name":"Marquee"},{"name":"CtaBand"},{"name":"PostCard"},{"name":"Accordion"},{"name":"ContactForm"},{"name":"Header"},{"name":"Footer"},{"name":"ThemeHelper"},{"name":"Hero"},{"name":"SokLine"},{"name":"Mark"},{"name":"Affirmations"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -84,7 +84,19 @@
   }
 
   function BrushDivider(p) {
-    return h("hr", { className: cx("jm-divider", p.color ? "jm-divider-" + p.color : null, p.className), "aria-hidden": "true" });
+    // draw: the stroke paints itself in once it scrolls into view. size "l": a wider, bolder stroke. flip: mirrored, so two strokes never look stamped.
+    var d = useState(!p.draw); var drawn = d[0]; var setDrawn = d[1];
+    var ref = React.useRef(null);
+    useEffect(function () {
+      if (!p.draw || !ref.current || !("IntersectionObserver" in window)) { setDrawn(true); return undefined; }
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { setDrawn(true); io.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" });
+      io.observe(ref.current);
+      return function () { io.disconnect(); };
+    }, []);
+    // The observer watches an unclipped wrapper: a fully clipped element never counts as visible.
+    var line = h("hr", { "aria-hidden": "true", className: cx("jm-divider", p.color ? "jm-divider-" + p.color : null, p.size === "l" ? "jm-divider-l" : null,
+      p.flip ? "jm-divider-flip" : null, p.draw ? "jm-divider-draw" : null, p.draw && drawn ? "jm-drawn" : null, p.className) });
+    return p.draw ? h("div", { ref: ref, className: "jm-divider-wrap" }, line) : line;
   }
 
   function WashSection(p) {
@@ -114,6 +126,49 @@
     var row = items.concat(items).concat(items).concat(items);
     return h("div", { className: cx("jm-marquee", p.className), role: "marquee", "aria-label": items.join(", ") },
       h("div", { className: "jm-marquee-track", "aria-hidden": "true" }, row.map(function (t, i) { return h("span", { key: i }, t); })));
+  }
+
+  // Her "BUDI TU I SAD" reel as live text: one affirmation at a time, at the pace of a slow breath.
+  // Pausable (WCAG 2.2.2), runs only while on screen, and shows the whole list without motion for reduced-motion users.
+  function Affirmations(p) {
+    var items = p.items || ["Budi tu i sad", "Osjeti", "Poveži se s tijelom", "Izduži se i otvori", "Kreći se iz centra", "Surađuj s dahom", "Dopusti da te tijelo vodi"];
+    var ms = p.interval || 4800;
+    var i = useState(0); var idx = i[0]; var setIdx = i[1];
+    var pl = useState(true); var playing = pl[0]; var setPlaying = pl[1];
+    var vis = useState(false); var visible = vis[0]; var setVisible = vis[1];
+    var calm = useState(false); var still = calm[0]; var setStill = calm[1];
+    var ref = React.useRef(null);
+    useEffect(function () {
+      var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      setStill(!!(mq && mq.matches));
+      if (!("IntersectionObserver" in window) || !ref.current) { setVisible(true); return undefined; }
+      var io = new IntersectionObserver(function (es) { setVisible(es[0].isIntersecting); }, { threshold: 0.35 });
+      io.observe(ref.current);
+      return function () { io.disconnect(); };
+    }, []);
+    useEffect(function () {
+      if (!playing || !visible || still) { return undefined; }
+      var t = setTimeout(function () { setIdx((idx + 1) % items.length); }, ms);
+      return function () { clearTimeout(t); };
+    }, [idx, playing, visible, still]);
+    var running = playing && visible && !still;
+    return h("section", { ref: ref, className: cx("jm-aff", still ? "jm-aff-still" : null, p.className), "aria-label": p.label || items[0],
+        style: { "--jm-aff-ms": ms + "ms" } },
+      h("ul", { className: "jm-hp" }, items.map(function (t, k) { return h("li", { key: k }, t); })),
+      still ? h("p", { className: "jm-aff-list", "aria-hidden": "true" }, items.join(" · ")) :
+        h(React.Fragment, null,
+          h("p", { className: "jm-aff-count", "aria-hidden": "true" }, String(idx + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0")),
+          h("p", { key: idx, className: cx("jm-aff-line", running ? null : "jm-aff-held"), "aria-hidden": "true" }, items[idx] + "…"),
+          h("div", { className: "jm-aff-controls" },
+            h("div", { className: "jm-aff-steps" }, items.map(function (t, k) {
+              return h("button", { key: k, type: "button", className: "jm-aff-step", "aria-label": (k + 1) + ". " + t, "aria-current": k === idx ? "step" : undefined,
+                onClick: function () { setIdx(k); } },
+                h("span", { key: k === idx ? "a" + idx + (running ? "r" : "p") : "i", className: k < idx ? "jm-aff-done" : k === idx ? (running ? "jm-aff-fill" : "jm-aff-done") : null }));
+            })),
+            h("button", { type: "button", className: "jm-aff-toggle", "aria-pressed": playing ? "false" : "true", "aria-label": playing ? "Pauziraj" : "Nastavi",
+                onClick: function () { setPlaying(!playing); } },
+              playing ? h("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }, h("path", { d: "M5 3v10M11 3v10" }))
+                      : h("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }, h("path", { d: "M5 3l8 5-8 5z" }))))));
   }
 
   function CtaBand(p) {
@@ -297,7 +352,7 @@
     BrushFrame: BrushFrame, BrushDivider: BrushDivider, WashSection: WashSection, FeatureList: FeatureList,
     CircularTextBadge: CircularTextBadge, Marquee: Marquee, CtaBand: CtaBand, PostCard: PostCard,
     Accordion: Accordion, ContactForm: ContactForm, Header: Header, Footer: Footer, ThemeHelper: ThemeHelper,
-    Hero: Hero, SokLine: SokLine, Mark: Mark,
+    Hero: Hero, SokLine: SokLine, Mark: Mark, Affirmations: Affirmations,
     THEMES: THEMES, ASSETS: ASSETS
   };
 })();
