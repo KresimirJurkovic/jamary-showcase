@@ -314,16 +314,21 @@
 .jm-check { display: flex; gap: var(--space-3); align-items: flex-start; font: 400 14px/21px var(--font-body); color: var(--ink-muted); }
 .jm-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent-2); flex: none; }
 .jm-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.jm-form-success { display: grid; align-content: start; align-self: start; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-l); background: var(--surface-raised); border: 1px solid var(--line); }
+.jm-form-success { display: grid; align-content: start; align-self: start; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-l); background: var(--surface-raised); border: 1px solid var(--line); scroll-margin: 96px; }
+.jm-form-success:focus { outline: none; }
 .jm-form-success h3 { margin: 0; font: 400 30px/38px var(--font-display); color: var(--heading); }
 .jm-form-success p { margin: 0; color: var(--ink); }
 .jm-form-success .jm-script { font-size: 40px; line-height: 1; }
 
 /* ---------- Header ---------- */
 .jm-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-  padding: 12px var(--space-5); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  padding: 8px var(--space-4); background: color-mix(in srgb, var(--surface) 62%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .jm-logo { display: inline-flex; align-items: center; min-height: 44px; }
-.jm-logo img { height: 46px; width: auto; }
+.jm-logo img { height: 40px; width: auto; }
+.jm-root [id] { scroll-margin-top: 84px; }
+html:has(.jm-root) { scroll-behavior: smooth; }
 .jm-nav { display: none; align-items: center; gap: var(--space-6); }
 .jm-nav a { font: 500 15px/20px var(--font-body); color: var(--ink); text-decoration: none; padding: 12px 0; background: var(--tex-stroke) 0 88% / 0 8px no-repeat; transition: background-size var(--dur-calm) var(--ease-breath); }
 .jm-nav a:hover, .jm-nav a[aria-current="page"] { background-size: 100% 8px; }
@@ -337,12 +342,19 @@
 .jm-burger span:last-child { width: 18px; justify-self: end; }
 .jm-burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .jm-burger[aria-expanded="true"] span:last-child { width: 26px; transform: translateY(-4px) rotate(-45deg); }
-.jm-mobile-panel { padding: var(--space-5); display: grid; gap: var(--space-2); background: var(--surface); border-bottom: 1px solid var(--line); }
+.jm-mobile-panel { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--space-4) var(--space-5) var(--space-6); display: grid; gap: var(--space-1);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line); box-shadow: var(--shadow-soft); }
+.jm-header-open { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.jm-header .jm-mobile-panel .jm-btn { display: inline-flex; }
+.jm-mobile-panel > a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent-2); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .jm-mobile-panel > a { font: 400 30px/44px var(--font-display); color: var(--heading); text-decoration: none; }
 .jm-header .jm-btn { display: none; }
 @media (min-width: 1024px) {
   .jm-nav { display: flex; } .jm-burger { display: none; } .jm-header .jm-btn { display: inline-flex; }
-  .jm-header { padding: 14px var(--space-7); }
+  .jm-header { padding: 12px var(--space-7); }
+  .jm-logo img { height: 46px; }
 }
 
 /* ---------- Footer ---------- */
@@ -414,4 +426,5 @@
   .jm-anim-word { animation: none; opacity: 1; transform: none; }
   .jm-badge svg.jm-ring, .jm-marquee-track { animation: none; }
   .jm-btn, .jm-post-media img, .jm-nav a { transition: none; }
+  html:has(.jm-root) { scroll-behavior: auto; }
 }

@@ -149,8 +149,15 @@
     }, p.labels || {});
     var st = useState(p.state || "idle"); var state = st[0]; var setState = st[1];
     var errors = p.errors || {};
+    var okRef = React.useRef(null);
+    useEffect(function () {
+      if (state !== "success" || !okRef.current) { return; }
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      okRef.current.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+      okRef.current.focus({ preventScroll: true });
+    }, [state]);
     if (state === "success") {
-      return h("div", { className: "jm-form-success", role: "status" },
+      return h("div", { className: "jm-form-success", role: "status", tabIndex: -1, ref: okRef },
         h("h3", null, t.okTitle), h("p", null, t.okText), h("span", { className: "jm-script" }, t.okSign));
     }
     function field(name, label, type, hint, required) {
@@ -178,9 +185,16 @@
     var links = p.links || [{ label: "O meni", href: "#" }, { label: "SOK program", href: "#" }, { label: "Blog", href: "#" }, { label: "Kontakt", href: "#" }];
     var o = useState(!!p.menuOpen); var open = o[0]; var setOpen = o[1];
     var lang = p.lang || "hr";
-    return h(React.Fragment, null,
-      h("header", { className: cx("jm-header", p.className) },
-        h("a", { className: "jm-logo", href: "index.html", "aria-label": "Jamary — naslovnica" },
+    var ctaHref = p.ctaHref || "#kontakt";
+    useEffect(function () {
+      if (!open) { return undefined; }
+      function onKey(e) { if (e.key === "Escape") { setOpen(false); } }
+      document.addEventListener("keydown", onKey);
+      return function () { document.removeEventListener("keydown", onKey); };
+    }, [open]);
+    function close() { setOpen(false); }
+    return h("header", { className: cx("jm-header", open ? "jm-header-open" : null, p.className) },
+        h("a", { className: "jm-logo", href: p.homeHref || "/", "aria-label": "Jamary — naslovnica" },
           themedImg(ASSETS.wordmark, ASSETS.wordmarkLight, "Jamary")),
         h("nav", { className: "jm-nav", "aria-label": "Glavna navigacija" },
           links.map(function (l, i) { return h("a", { key: i, href: l.href, "aria-current": l.current ? "page" : undefined }, l.label); })),
@@ -188,12 +202,12 @@
           h("div", { className: "jm-lang", role: "group", "aria-label": "Jezik" },
             h("a", { href: "#", hrefLang: "hr", lang: "hr", "aria-current": lang === "hr" ? "true" : undefined }, "HR"),
             h("a", { href: "#", hrefLang: "en", lang: "en", "aria-current": lang === "en" ? "true" : undefined }, "EN")),
-          h(Button, { href: "#kontakt", variant: "primary" }, p.cta || "Javi se"),
+          h(Button, { href: ctaHref, variant: "primary" }, p.cta || "Javi se"),
           h("button", { className: "jm-burger", "aria-expanded": open ? "true" : "false", "aria-controls": "jm-mobile-panel", "aria-label": open ? "Zatvori izbornik" : "Otvori izbornik", onClick: function () { setOpen(!open); } },
-            h("span", null), h("span", null)))),
-      open ? h("nav", { id: "jm-mobile-panel", className: "jm-mobile-panel", "aria-label": "Izbornik" },
-        links.map(function (l, i) { return h("a", { key: i, href: l.href }, l.label); }),
-        h("div", { style: { marginTop: "16px" } }, h(Button, { href: "#kontakt", variant: "primary", arrow: true }, p.cta || "Javi se"))) : null);
+            h("span", null), h("span", null))),
+        open ? h("nav", { id: "jm-mobile-panel", className: "jm-mobile-panel", "aria-label": "Izbornik" },
+          links.map(function (l, i) { return h("a", { key: i, href: l.href, onClick: close, "aria-current": l.current ? "page" : undefined }, l.label); }),
+          h("div", { style: { marginTop: "16px" }, onClick: close }, h(Button, { href: ctaHref, variant: "primary", arrow: true }, p.cta || "Javi se"))) : null);
   }
 
   function Footer(p) {
@@ -204,7 +218,8 @@
           h("img", { src: ASSETS.wordmarkLight, alt: "Jamary", style: { height: "72px", width: "auto" } }),
           h("p", { className: "jm-tagline" }, p.tagline || "Centar za holističko vježbanje i edukaciju")),
         h("div", null, h("h4", null, "Stranice"), h("ul", null,
-          ["O meni", "SOK program", "Blog", "Kontakt"].map(function (x) { return h("li", { key: x }, h("a", { href: "#" }, x)); }))),
+          (p.links || [{ label: "O meni", href: "#" }, { label: "SOK program", href: "#" }, { label: "Blog", href: "#" }, { label: "Kontakt", href: "#" }])
+            .map(function (l) { return h("li", { key: l.label }, h("a", { href: l.href }, l.label)); }))),
         h("div", null, h("h4", null, "Kontakt"), h("ul", null,
           h("li", null, p.email || "info@jamary.hr"), h("li", null, p.city || "Zagreb"), h("li", null, p.hours || "Radno vrijeme: po dogovoru"))),
         h("div", null, h("h4", null, "Prati"), h("ul", null,

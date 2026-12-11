@@ -17,6 +17,8 @@ body{margin:0}
 .sc-card img{transition:transform .9s ease}
 .sc-card{background:var(--surface-raised)}.jm-wash-turquoise-light .sc-card{background:var(--brand-white)}
 .jm-frame{max-width:100%}.jm-frame img{max-width:100%;height:auto}
+.sc-formcard .jm-form-success{border:0;padding:0;background:none}
+@media (max-width:767px){.sc-split{padding-top:56px!important;padding-bottom:56px!important;gap:24px!important}.sc-split .jm-frame img{max-width:min(100%,250px)}#sok>div:first-child{order:2}}
 </style>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
@@ -27,7 +29,7 @@ body{margin:0}
 
 <div class="jm-root" style="background: var(--surface); color: var(--ink); min-height: 100vh; overflow-x: clip;">
 
-<x-import component-from-global-scope="Jamary.Header" links="{{ nav }}" cta="Javi se"></x-import>
+<x-import component-from-global-scope="Jamary.Header" links="{{ nav }}" cta="Javi se" home-href="index.html"></x-import>
 
 <x-import component-from-global-scope="Jamary.Hero" emblem="{{ yes }}" lead="Program svakodnevnog holističkog vježbanja: kineziološka znanost, yogijska prisutnost i umijeće disanja." primary-href="#sok" secondary-href="#o-meni"></x-import>
 
@@ -43,7 +45,7 @@ body{margin:0}
   <x-import component-from-global-scope="Jamary.Marquee" items="{{ affirmations }}"></x-import>
 </div>
 
-<section id="sok" class="sc-wrap" style="padding-top: var(--space-9); padding-bottom: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center;">
+<section id="sok" class="sc-wrap sc-split" style="padding-top: var(--space-9); padding-bottom: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center;">
   <div style="flex: 1 1 min(100%, 360px); min-width: 0; display: flex; justify-content: center;">
     <x-import component-from-global-scope="Jamary.BrushFrame" src="assets/1909c0764c1c.jpg" alt="Pretklon u sjedećem položaju na prostirci" caption="Izduži se i otvori…" tilt="{{ tiltA }}" width="{{ frameW }}"></x-import>
   </div>
@@ -76,7 +78,7 @@ body{margin:0}
   </div>
 </x-import>
 
-<section id="o-meni" class="sc-wrap" style="padding-top: var(--space-9); padding-bottom: var(--space-9); display: flex; flex-wrap: wrap-reverse; gap: var(--space-8); align-items: center;">
+<section id="o-meni" class="sc-wrap sc-split" style="padding-top: var(--space-9); padding-bottom: var(--space-9); display: flex; flex-wrap: wrap-reverse; gap: var(--space-8); align-items: center;">
   <div style="flex: 1.3 1 min(100%, 460px); min-width: 0; display: flex; flex-direction: column; gap: var(--space-5);">
     <x-import component-from-global-scope="Jamary.Eyebrow">O meni</x-import>
     <h2 class="jm-heading jm-heading-l" style="margin: 0;">Mjesto nastalo iz ljubavi prema <em>kretanju</em></h2>
@@ -111,14 +113,14 @@ body{margin:0}
       <x-import component-from-global-scope="Jamary.SectionHeading" eyebrow="Kontakt" title="Javi se — krenimo zajedno" lead="Termini su po dogovoru. Napiši mi što te zanima i javit ću ti se u roku od dva radna dana."></x-import>
       <x-import component-from-global-scope="Jamary.Accordion" items="{{ faq }}" open-index="{{ zero }}"></x-import>
     </div>
-    <div style="flex: 1 1 min(100%, 420px); min-width: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-l); padding: var(--space-6);">
+    <div class="sc-formcard" style="flex: 1 1 min(100%, 420px); min-width: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-l); padding: var(--space-6);">
       <x-import component-from-global-scope="Jamary.ContactForm"></x-import>
     </div>
   </div>
 </x-import>
 
 <div class="sc-wrap" style="padding-top: var(--space-8); padding-bottom: var(--space-6);">
-  <x-import component-from-global-scope="Jamary.Footer" owner="Marija Nemet Petračić"></x-import>
+  <x-import component-from-global-scope="Jamary.Footer" owner="Marija Nemet Petračić" links="{{ nav }}"></x-import>
 </div>
 
 <x-import component-from-global-scope="Jamary.ThemeHelper"></x-import>
@@ -133,7 +135,7 @@ class Component extends DCLogic {
       yes: true, two: 2, zero: 0, tiltA: -2, tiltB: 1.5, frameW: 400,
       nav: [
         { label: 'O meni', href: '#o-meni' },
-        { label: 'SOK program', href: '#sok', current: true },
+        { label: 'SOK program', href: '#sok' },
         { label: 'Blog', href: '#blog' },
         { label: 'Kontakt', href: '#kontakt' }
       ],
@@ -201,6 +203,10 @@ function conv(n, sc, key) {
 const tpl = document.getElementById('t').content;
 ReactDOM.createRoot(document.getElementById('root')).render(
   React.createElement(React.Fragment, null, ...Array.from(tpl.childNodes).map((c, i) => conv(c, vals, i)).filter(x => x != null)));
+
+// The page is built after load, so the browser cannot jump to #section by itself: do it once the content exists.
+function goToHash() { const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }
+if (location.hash) { requestAnimationFrame(() => requestAnimationFrame(goToHash)); window.addEventListener('load', goToHash, { once: true }); }
 
 </script>
 </body>

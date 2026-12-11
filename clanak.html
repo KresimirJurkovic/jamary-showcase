@@ -27,11 +27,11 @@ body{margin:0}
 
 <div class="jm-root" style="background: var(--surface); color: var(--ink); min-height: 100vh; overflow-x: clip;">
 
-<x-import component-from-global-scope="Jamary.Header" links="{{ nav }}" cta="Javi se"></x-import>
+<x-import component-from-global-scope="Jamary.Header" links="{{ nav }}" cta="Javi se" home-href="index.html" cta-href="index.html#kontakt"></x-import>
 
 <x-import component-from-global-scope="Jamary.WashSection" wash="soft">
   <header class="sc-prose" style="display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-5);">
-    <a href="index.html" style="font: 500 15px/22px var(--font-body); color: var(--accent-text); text-decoration: none;">← Blog</a>
+    <a href="index.html#blog" style="font: 500 15px/22px var(--font-body); color: var(--accent-text); text-decoration: none;">← Blog</a>
     <x-import component-from-global-scope="Jamary.Eyebrow">Mobilnost</x-import>
     <h1 class="jm-heading jm-heading-l" style="margin: 0;">Zašto se ukočimo kad sjedimo — i pet pokreta koji <mark class="jm-mark">pomažu</mark></h1>
     <p style="margin: 0; font: 400 21px/33px var(--font-body); color: var(--ink-muted);">Tijelo je stvoreno za kretanje, a dan provodimo u stolici. Evo što se pritom događa — i kako ga nježno probuditi u deset minuta.</p>
@@ -97,13 +97,13 @@ body{margin:0}
   <x-import component-from-global-scope="Jamary.SectionHeading" eyebrow="Blog" title="Pročitaj još"></x-import>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6);">
     <sc-for list="{{ posts }}" as="p" hint-placeholder-count="2">
-      <x-import component-from-global-scope="Jamary.PostCard" title="{{ p.title }}" image="{{ p.img }}" image-alt="{{ p.alt }}" category="{{ p.cat }}" meta="{{ p.meta }}" href="index.html"></x-import>
+      <x-import component-from-global-scope="Jamary.PostCard" title="{{ p.title }}" image="{{ p.img }}" image-alt="{{ p.alt }}" category="{{ p.cat }}" meta="{{ p.meta }}" href="index.html#blog"></x-import>
     </sc-for>
   </div>
 </section>
 
 <div class="sc-wrap" style="padding-bottom: var(--space-6);">
-  <x-import component-from-global-scope="Jamary.Footer" owner="Marija Nemet Petračić"></x-import>
+  <x-import component-from-global-scope="Jamary.Footer" owner="Marija Nemet Petračić" links="{{ footNav }}"></x-import>
 </div>
 
 <x-import component-from-global-scope="Jamary.ThemeHelper"></x-import>
@@ -118,7 +118,13 @@ class Component extends DCLogic {
       nav: [
         { label: 'O meni', href: 'index.html#o-meni' },
         { label: 'SOK program', href: 'index.html#sok' },
-        { label: 'Blog', href: 'index.html', current: true },
+        { label: 'Blog', href: 'index.html#blog', current: true },
+        { label: 'Kontakt', href: 'index.html#kontakt' }
+      ],
+      footNav: [
+        { label: 'O meni', href: 'index.html#o-meni' },
+        { label: 'SOK program', href: 'index.html#sok' },
+        { label: 'Blog', href: 'index.html#blog' },
         { label: 'Kontakt', href: 'index.html#kontakt' }
       ],
       posts: [
@@ -166,6 +172,10 @@ function conv(n, sc, key) {
 const tpl = document.getElementById('t').content;
 ReactDOM.createRoot(document.getElementById('root')).render(
   React.createElement(React.Fragment, null, ...Array.from(tpl.childNodes).map((c, i) => conv(c, vals, i)).filter(x => x != null)));
+
+// The page is built after load, so the browser cannot jump to #section by itself: do it once the content exists.
+function goToHash() { const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }
+if (location.hash) { requestAnimationFrame(() => requestAnimationFrame(goToHash)); window.addEventListener('load', goToHash, { once: true }); }
 
 </script>
 </body>
