@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="hr" data-theme="svijetla">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jamary — Centar za holističko vježbanje i edukaciju</title>
+<link rel="icon" href="assets/c2a025755c36.svg">
+<script>try{var t=localStorage.getItem("jamary-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="jamary.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Figtree:wght@400;500;600&amp;family=Marcellus&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+<style>
+body{margin:0}
+.sc-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sc-photo{width:100%;height:100%;object-fit:cover;display:block}
+.sc-card:hover img{transform:scale(1.03)}
+.sc-card img{transition:transform .9s ease}
+.sc-card{background:var(--surface-raised)}.jm-wash-turquoise-light .sc-card{background:var(--brand-white)}
+.jm-frame{max-width:100%}.jm-frame img{max-width:100%;height:auto}
+</style>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="jamary.js"></script>
+</head>
+<body>
+<template id="t">
+
+<div class="jm-root" style="background: var(--surface); color: var(--ink); min-height: 100vh; overflow-x: clip;">
+
+<x-import component-from-global-scope="Jamary.Header" links="{{ nav }}" cta="Javi se"></x-import>
+
+<x-import component-from-global-scope="Jamary.Hero" emblem="{{ yes }}" lead="Program svakodnevnog holističkog vježbanja: kineziološka znanost, yogijska prisutnost i umijeće disanja." primary-href="#sok" secondary-href="#o-meni"></x-import>
+
+<div class="sc-wrap" style="margin-top: var(--space-5);">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4);">
+    <div style="aspect-ratio: 4 / 3; border-radius: var(--radius-l); overflow: hidden;"><img class="sc-photo" src="assets/e23a3d5e2454.jpg" alt="Vježba ravnoteže u svijetlom studiju"></div>
+    <div style="aspect-ratio: 4 / 3; border-radius: var(--radius-l); overflow: hidden;"><img class="sc-photo" src="assets/4aa95c00b74a.jpg" alt="Svjesno disanje u sjedećem položaju"></div>
+    <div style="aspect-ratio: 4 / 3; border-radius: var(--radius-l); overflow: hidden;"><img class="sc-photo" src="assets/2cc3621bb395.jpg" alt="Izduživanje i otvaranje tijela"></div>
+  </div>
+</div>
+
+<div style="margin: var(--space-8) 0 0;">
+  <x-import component-from-global-scope="Jamary.Marquee" items="{{ affirmations }}"></x-import>
+</div>
+
+<section id="sok" class="sc-wrap" style="padding-top: var(--space-9); padding-bottom: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center;">
+  <div style="flex: 1 1 min(100%, 360px); min-width: 0; display: flex; justify-content: center;">
+    <x-import component-from-global-scope="Jamary.BrushFrame" src="assets/1909c0764c1c.jpg" alt="Pretklon u sjedećem položaju na prostirci" caption="Izduži se i otvori…" tilt="{{ tiltA }}" width="{{ frameW }}"></x-import>
+  </div>
+  <div style="flex: 1.3 1 min(100%, 460px); min-width: 0; display: flex; flex-direction: column; gap: var(--space-5);">
+    <x-import component-from-global-scope="Jamary.SectionHeading" eyebrow="SOK program" title="Otkrij svoj SOK za životni tok" mark="SOK" lead="Svjesno Održivo Kretanje odgovor je na suvremeni način života u kojem je um hiperaktivan, a tijelo pasivno. Program se kreira individualno — prema tvom stanju, željama i mogućnostima."></x-import>
+    <p style="margin: 0; font: 500 15px/24px var(--font-body); color: var(--heading); letter-spacing: .02em;">Program se temelji na:</p>
+    <x-import component-from-global-scope="Jamary.FeatureList" items="{{ features }}" columns="{{ two }}"></x-import>
+  </div>
+</section>
+
+<x-import component-from-global-scope="Jamary.WashSection" wash="turquoise-light">
+  <div class="sc-wrap" style="display: flex; flex-direction: column; gap: var(--space-7);">
+    <x-import component-from-global-scope="Jamary.SectionHeading" eyebrow="Kako vježbamo" title="Tri načina da kreneš" lead="Bez obzira na dob i iskustvo — počinjemo od mjesta na kojem jesi."></x-import>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-5);">
+      <sc-for list="{{ offers }}" as="o" hint-placeholder-count="3">
+        <article class="sc-card" style="border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; display: flex; flex-direction: column;">
+          <div style="aspect-ratio: 16 / 10; overflow: hidden;"><img class="sc-photo" src="{{ o.img }}" alt="{{ o.alt }}"></div>
+          <div style="padding: var(--space-5) var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); flex-grow: 1;">
+            <p class="jm-eyebrow" style="margin: 0;">{{ o.kicker }}</p>
+            <h3 style="margin: 0; font: 500 28px/34px var(--font-display); color: var(--heading);">{{ o.title }}</h3>
+            <p style="margin: 0; font: 400 16px/26px var(--font-body); color: var(--ink-muted); flex-grow: 1;">{{ o.text }}</p>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: var(--space-4); margin-top: var(--space-2);">
+              <span style="font: 500 15px/22px var(--font-body); color: var(--ink);">{{ o.price }}</span>
+              <a href="#kontakt" style="font: 600 15px/22px var(--font-body); color: var(--accent-text);">Rezerviraj →</a>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</x-import>
+
+<section id="o-meni" class="sc-wrap" style="padding-top: var(--space-9); padding-bottom: var(--space-9); display: flex; flex-wrap: wrap-reverse; gap: var(--space-8); align-items: center;">
+  <div style="flex: 1.3 1 min(100%, 460px); min-width: 0; display: flex; flex-direction: column; gap: var(--space-5);">
+    <x-import component-from-global-scope="Jamary.Eyebrow">O meni</x-import>
+    <h2 class="jm-heading jm-heading-l" style="margin: 0;">Mjesto nastalo iz ljubavi prema <em>kretanju</em></h2>
+    <p style="margin: 0; font: 400 19px/31px var(--font-body); color: var(--ink-muted); max-width: 58ch;">Jamary je mjesto za vježbanje, opuštanje, edukaciju, druženje, podršku i promjene. Do velikih održivih promjena dolazi se malim koracima koje živiš svaki dan — uz vodstvo, podršku i puno razumijevanja.</p>
+    <span class="jm-script" style="font-size: 44px; color: var(--accent-3);">Marija</span>
+    <div><x-import component-from-global-scope="Jamary.Button" variant="secondary" href="#o-meni">Upoznaj me</x-import></div>
+  </div>
+  <div style="flex: 1 1 min(100%, 360px); min-width: 0; display: flex; justify-content: center;">
+    <x-import component-from-global-scope="Jamary.BrushFrame" src="assets/1cdfa44e8a7c.jpg" alt="Individualni sat na prostirci u studiju" color="purple" caption="Individualni pristup" tilt="{{ tiltB }}" width="{{ frameW }}"></x-import>
+  </div>
+</section>
+
+<div class="sc-wrap">
+  <x-import component-from-global-scope="Jamary.CtaBand" wash="purple" eyebrow="Prvi korak" question="Osjećaš li da je vrijeme da probudiš uspavano tijelo i umiriš um?" cta="Javi se" href="#kontakt"></x-import>
+</div>
+
+<section id="blog" class="sc-wrap" style="padding-top: var(--space-9); padding-bottom: var(--space-8); display: flex; flex-direction: column; gap: var(--space-7);">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-4);">
+    <x-import component-from-global-scope="Jamary.SectionHeading" eyebrow="Blog" title="Mali koraci, svaki dan"></x-import>
+    <x-import component-from-global-scope="Jamary.Button" variant="link" href="clanak.html">Svi članci</x-import>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6);">
+    <sc-for list="{{ posts }}" as="p" hint-placeholder-count="3">
+      <x-import component-from-global-scope="Jamary.PostCard" title="{{ p.title }}" image="{{ p.img }}" image-alt="{{ p.alt }}" category="{{ p.cat }}" meta="{{ p.meta }}" href="{{ p.href }}"></x-import>
+    </sc-for>
+  </div>
+</section>
+
+<x-import component-from-global-scope="Jamary.WashSection" wash="soft">
+  <div id="kontakt" class="sc-wrap" style="display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: flex-start;">
+    <div style="flex: 1 1 min(100%, 420px); min-width: 0; display: flex; flex-direction: column; gap: var(--space-6);">
+      <x-import component-from-global-scope="Jamary.SectionHeading" eyebrow="Kontakt" title="Javi se — krenimo zajedno" lead="Termini su po dogovoru. Napiši mi što te zanima i javit ću ti se u roku od dva radna dana."></x-import>
+      <x-import component-from-global-scope="Jamary.Accordion" items="{{ faq }}" open-index="{{ zero }}"></x-import>
+    </div>
+    <div style="flex: 1 1 min(100%, 420px); min-width: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-l); padding: var(--space-6);">
+      <x-import component-from-global-scope="Jamary.ContactForm"></x-import>
+    </div>
+  </div>
+</x-import>
+
+<div class="sc-wrap" style="padding-top: var(--space-8); padding-bottom: var(--space-6);">
+  <x-import component-from-global-scope="Jamary.Footer" owner="Marija Nemet Petračić"></x-import>
+</div>
+
+<x-import component-from-global-scope="Jamary.ThemeHelper"></x-import>
+</div>
+</template>
+<div id="root"></div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}}
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true, two: 2, zero: 0, tiltA: -2, tiltB: 1.5, frameW: 400,
+      nav: [
+        { label: 'O meni', href: '#o-meni' },
+        { label: 'SOK program', href: '#sok', current: true },
+        { label: 'Blog', href: '#blog' },
+        { label: 'Kontakt', href: '#kontakt' }
+      ],
+      affirmations: ['Budi tu i sad', 'Osjeti', 'Poveži se s tijelom', 'Izduži se i otvori', 'Kreći se iz centra', 'Surađuj s dahom', 'Dopusti da te tijelo vodi'],
+      features: [
+        'sinergiji daha i pokreta', 'svjesnom dubokom disanju',
+        'svjesnom kretanju iz centra tijela', 'stabilnim, čvrstim, ugodnim pokretima i položajima',
+        'vježbama ravnoteže', 'vježbama za izduživanje i otvaranje tijela',
+        'vježbama za čvrsto, stabilno i pokretljivo tijelo', 'vježbama za smirivanje i opuštanje uma'
+      ],
+      offers: [
+        { kicker: 'Jedan na jedan', title: 'Individualni SOK trening', text: 'Program složen samo za tebe — prema tvom tijelu, ritmu i životnim okolnostima.', price: '[CIJENA] € / sat', img: 'assets/21467ec1a0aa.jpg', alt: 'Prostirka i utezi spremni za trening' },
+        { kicker: 'Do 6 osoba', title: 'Male grupe', text: 'Vježbanje u maloj, toploj grupi uz pažnju na svaki pokret i svaki dah.', price: '[CIJENA] € / mjesec', img: 'assets/1cdfa44e8a7c.jpg', alt: 'Dvije polaznice vježbaju na prostirkama' },
+        { kicker: 'Edukacija', title: 'Radionice disanja i pokreta', text: 'Povremene radionice o disanju, ravnoteži i kretanju koje postaje način života.', price: 'Termini po dogovoru', img: 'assets/9476a87a5d7c.jpg', alt: 'Smirena meditacija na svijetloj pozadini' }
+      ],
+      posts: [
+        { title: 'Zašto se ukočimo kad sjedimo — i pet pokreta koji pomažu', cat: 'Mobilnost', meta: '3. prosinca 2026. · 4 min čitanja', img: 'assets/2cc3621bb395.jpg', alt: 'Izduživanje bočne strane tijela', href: 'clanak.html' },
+        { title: 'Dah kao sidro: kako svjesno disanje smiruje hiperaktivan um', cat: 'Disanje', meta: '26. studenog 2026. · 6 min čitanja', img: 'assets/4aa95c00b74a.jpg', alt: 'Svjesno disanje u sjedećem položaju', href: '#blog' },
+        { title: 'Ravnoteža nije talent, nego vještina', cat: 'Ravnoteža', meta: '19. studenog 2026. · 5 min čitanja', img: 'assets/e23a3d5e2454.jpg', alt: 'Vježba ravnoteže na prostirci', href: '#blog' }
+      ],
+      faq: [
+        { q: 'Za koga je SOK?', a: 'Za svakoga tko želi stabilnije, pokretljivije tijelo i mirniji um — bez obzira na dob i iskustvo. Program se kreira individualno.' },
+        { q: 'Trebam li prethodno iskustvo?', a: 'Ne. Krećemo sigurnim i nježnim koracima, od mjesta na kojem jesi.' },
+        { q: 'Po čemu se SOK razlikuje od joge ili pilatesa?', a: 'SOK spaja kineziološku znanost, yogijsku prisutnost, stabilnost i umijeće disanja te prirodan, slobodan pokret.' },
+        { q: 'Kada su termini?', a: 'Radno vrijeme je po dogovoru — javi se i pronaći ćemo termin koji ti odgovara.' }
+      ]
+    };
+  }
+}
+
+// Tiny renderer for the showcase: turns the page template into React elements and mounts the Jamary components.
+const vals = new Component().renderVals();
+const hole = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+const look = (p, sc) => p.split('.').reduce((o, k) => o == null ? o : o[k], sc);
+const camel = s => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const interp = (s, sc) => s.replace(/\{\{\s*([\w.$]+)\s*\}\}/g, (_, p) => { const v = look(p, sc); return v == null ? '' : v; });
+function attrs(el, sc) {
+  const o = {};
+  for (const a of el.attributes) {
+    let k = a.name; const h = a.value.match(hole); let v = h ? look(h[1], sc) : interp(a.value, sc);
+    if (k === 'class') k = 'className';
+    else if (k === 'style') { const st = {}; v.split(';').forEach(d => { const i = d.indexOf(':'); if (i > 0) { const p = d.slice(0, i).trim(); st[p.startsWith('--') ? p : camel(p)] = d.slice(i + 1).trim(); } }); v = st; }
+    else k = camel(k);
+    o[k] = v;
+  }
+  return o;
+}
+function conv(n, sc, key) {
+  if (n.nodeType === 3) { const t = interp(n.textContent, sc); return t.trim() ? t : (t ? ' ' : null); }
+  if (n.nodeType !== 1) return null;
+  const tag = n.tagName.toLowerCase();
+  const kids = s => Array.from(n.childNodes).map((c, i) => conv(c, s || sc, i)).filter(x => x != null);
+  if (tag === 'sc-for') {
+    const list = look(n.getAttribute('list').match(hole)[1], sc) || []; const as = n.getAttribute('as');
+    return list.map((it, i) => React.createElement(React.Fragment, { key: i }, ...kids(Object.assign({}, sc, { [as]: it, $index: i }))));
+  }
+  const a = attrs(n, sc); a.key = key;
+  if (tag === 'x-import') {
+    const C = a.componentFromGlobalScope.split('.').reduce((o, k) => o[k], window);
+    delete a.componentFromGlobalScope; delete a.style;
+    return React.createElement(C, a, ...kids());
+  }
+  return React.createElement(tag, a, ...kids());
+}
+const tpl = document.getElementById('t').content;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  React.createElement(React.Fragment, null, ...Array.from(tpl.childNodes).map((c, i) => conv(c, vals, i)).filter(x => x != null)));
+
+</script>
+</body>
+</html>
